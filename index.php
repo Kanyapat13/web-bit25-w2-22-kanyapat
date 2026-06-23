@@ -11,7 +11,6 @@
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
         body {
             background-color: #f4f7f6;
             display: flex;
@@ -19,7 +18,6 @@
             align-items: center;
             min-height: 100vh;
         }
-
         .container {
             background-color: #ffffff;
             padding: 30px;
@@ -28,7 +26,6 @@
             width: 100%;
             max-width: 400px;
         }
-
         h1 {
             font-size: 1.4rem;
             color: #333333;
@@ -37,11 +34,9 @@
             border-bottom: 2px solid #eeeeee;
             padding-bottom: 12px;
         }
-
         .form-group {
             margin-bottom: 18px;
         }
-
         label {
             display: block;
             font-size: 0.95rem;
@@ -49,7 +44,6 @@
             margin-bottom: 6px;
             font-weight: 600;
         }
-
         input[type="number"] {
             width: 100%;
             padding: 10px 14px;
@@ -59,11 +53,9 @@
             outline: none;
             transition: border-color 0.2s;
         }
-
         input[type="number"]:focus {
             border-color: #4caf50;
         }
-
         button {
             width: 100%;
             padding: 12px;
@@ -77,36 +69,27 @@
             transition: background-color 0.2s;
             margin-top: 10px;
         }
-
         button:hover {
             background-color: #45a049;
         }
     </style>
 </head>
 <body>
-
     <div class="container">
         <h1>งานที่ 2 กัญญาภัทร BIT2/5 เลขที่ 22</h1>
-
+        
+        <!-- กำหนด action ให้ส่งค่าไปยังไฟล์ result.php -->
         <form action="result.php" method="post">
             <div class="form-group">
-                <label for="base">ฐาน</label>
-                <input type="number" id="base" name="base" placeholder="กรอกความยาวฐาน">
+                <label for="diagonal1">...เส้นทแยงมุม 1</label>
+                <input type="number" id="diagonal1" name="diagonal1" step="any" required placeholder="กรอกความยาวเส้นทแยงมุม 1">
             </div>
-
             <div class="form-group">
-                <label for="height">ความสูง</label>
-                <input type="number" id="height" name="height" placeholder="กรอกความสูง">
+                <label for="diagonal2">เส้นทแยงมุม 2</label>
+                <input type="number" id="diagonal2" name="diagonal2" step="any" required placeholder="กรอกความยาวเส้นทแยงมุม 2">
             </div>
-
-            <div class="form-group">
-                <label for="diagonal">เส้นทแยงมุม</label>
-                <input type="number" id="diagonal" name="diagonal" placeholder="กรอกความยาวเส้นทแยงมุม">
-            </div>
-
-            <button type="submit">คำนวณพื้นที่</button>
+            <button type="submit" name="submit">คำนวณพื้นที่</button>
         </form>
     </div>
-
 </body>
 </html>

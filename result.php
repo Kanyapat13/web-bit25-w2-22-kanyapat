@@ -39,38 +39,24 @@
         }
 
         .result-box {
+            margin-top: 20px;
+            padding: 20px;
             background-color: #e8f5e9;
             border-left: 5px solid #4caf50;
-            padding: 15px;
-            margin: 20px 0;
             border-radius: 4px;
+            color: #2e7d32;
             text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .result-box h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
         }
 
         .result-box p {
-            font-size: 1rem;
-            color: #2e7d32;
-            margin-bottom: 8px;
-        }
-
-        .result-box p:last-child {
-            margin-bottom: 0;
-        }
-
-        .error-box {
-            background-color: #ffebee;
-            border-left: 5px solid #f44336;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-            text-align: left;
-            color: #c62828;
-        }
-
-        .highlight {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: #1b5e20;
+            font-size: 1.05rem;
+            color: #444444;
         }
 
         .back-btn {
@@ -84,7 +70,6 @@
             font-size: 1rem;
             font-weight: bold;
             transition: background-color 0.2s;
-            margin-top: 10px;
         }
 
         .back-btn:hover {
@@ -95,52 +80,35 @@
 <body>
 
 <div class="container">
-    <h1>ผลการคำนวณพื้นที่</h1>
+    <h1>งานที่ 2 กัญญาภัทร BIT2/5 เลขที่ 22</h1>
 
     <?php
-    // ฟังก์ชันคำนวณพื้นที่จาก "ฐาน" และ "สูง"
-    function calculateAreaByBaseHeight($base, $height) {
-        return $base * $height;
+    // 1. รับค่าจากฟอร์ม (รองรับชื่อตัวแปรทั้งแบบเก่า base/height และแบบใหม่ diagonal1/diagonal2 เพื่อป้องกันการทำงานผิดพลาด)
+    if (isset($_POST['diagonal1']) && isset($_POST['diagonal2'])) {
+        $d1 = floatval($_POST['diagonal1']);
+        $d2 = floatval($_POST['diagonal2']);
+    } else {
+        $d1 = isset($_POST['base']) ? floatval($_POST['base']) : 0;
+        $d2 = isset($_POST['height']) ? floatval($_POST['height']) : 0;
     }
 
-    // ฟังก์ชันคำนวณพื้นที่จาก "เส้นทแยงมุม"
-    function calculateAreaByDiagonals($diagonal1, $diagonal2) {
-        return 0.5 * ($diagonal1 * $diagonal2);
-    }
+    // 2. คำนวณพื้นที่: 1/2 × เส้นทแยงมุม 1 × เส้นทแยงมุม 2
+    $area = 0.5 * $d1 * $d2;
 
-    // รับค่าจากฟอร์ม (ตรวจสอบว่ามีการส่งค่ามาจริงเพื่อป้องกัน Error)
-    $base = isset($_POST['base']) ? floatval($_POST['base']) : 0;
-    $height = isset($_POST['height']) ? floatval($_POST['height']) : 0;
-    $diagonal = isset($_POST['diagonal']) ? floatval($_POST['diagonal']) : 0;
+    // ล้างค่าทศนิยมที่ไม่มีประโยชน์ออก (เช่น 5.0 เหลือ 5)
+    $clean_d1 = $d1 + 0;
+    $clean_d2 = $d2 + 0;
+    $clean_area = $area + 0;
 
-    // ระบบเลือกสูตรคำนวณอัตโนมัติตามข้อมูลที่กรอกมา
-    if ($base > 0 && $height > 0) {
-        // กรณีที่ 1: กรอกฐานและสูง
-        $area = calculateAreaByBaseHeight($base, $height);
-        echo "<div class='result-box'>";
-        echo "<p><strong>สูตรที่ใช้:</strong> ฐาน × สูง</p>";
-        echo "<p><strong>วิธีคิด:</strong> $base × $height</p>";
-        echo "<p><strong>พื้นที่ที่ได้:</strong> <span class='highlight'>" . number_format($area, 2) . "</span> ตารางหน่วย</p>";
-        echo "</div>";
-    } 
-    elseif ($diagonal > 0) {
-        // กรณีที่ 2: กรอกเส้นทแยงมุม (สมมติให้เส้นทแยงมุมสองเส้นเท่ากันตามโจทย์ หรือใช้ค่านั้นคำนวณร่วมกับตัวมันเอง)
-        // หมายเหตุ: โดยทั่วไปรูปขนมเปียกปูนเส้นทแยงมุมจะยาวไม่เท่ากัน ในที่นี้กำหนดให้คิดจากค่าที่กรอกเข้ามาเป็นหลัก
-        $area = calculateAreaByDiagonals($diagonal, $diagonal);
-        echo "<div class='result-box'>";
-        echo "<p><strong>สูตรที่ใช้:</strong> 1/2 × ผลคูณของเส้นทแยงมุม</p>";
-        echo "<p><strong>วิธีคิด:</strong> 0.5 × ($diagonal × $diagonal)</p>";
-        echo "<p><strong>พื้นที่ที่ได้:</strong> <span class='highlight'>" . number_format($area, 2) . "</span> ตารางหน่วย</p>";
-        echo "</div>";
-    } 
-    else {
-        // กรณีไม่ได้กรอกข้อมูล หรือกรอกเป็น 0
-        echo "<div class='error-box'>";
-        echo "<p><strong>เกิดข้อผิดพลาด:</strong> กรุณากรอกข้อมูลความยาวฐานและส่วนสูง หรือเส้นทแยงมุม ให้ถูกต้องเพื่อคำนวณพื้นที่</p>";
-        echo "</div>";
-    }
+    // 3. แสดงผลลัพธ์ในกล่องดีไซน์สวยงาม
+    echo "<div class='result-box'>";
+    echo "<h3>ผลการคำนวณพื้นที่</h3>";
+    echo "<p>วิธีคิด: $clean_d1 × $clean_d2 ÷ 2</p>";
+    echo "<p style='margin-top: 5px;'>คำตอบ: <b>$clean_area</b> ตารางหน่วย</p>";
+    echo "</div>";
     ?>
 
+    <!-- 4. เปิดใช้งานแท็ก a สำหรับปุ่มกลับหน้าเดิมที่ออกแบบ CSS ไว้ -->
     <a href="javascript:history.back()" class="back-btn">กลับไปหน้าคำนวณ</a>
 </div>
 
